@@ -4,4 +4,10 @@ from django.http import HttpResponse
 # Create your views here.
 
 def home_page_view(request):
-    return HttpResponse("Hello, World!")
+    return HttpResponse("HomePage")
+
+def about_page_view(request):
+    context = {"name": "Dr. Chawanangwa Phiri",
+               "age": 33,}
+
+    return render(request, "pages/about.html", context)
